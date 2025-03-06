@@ -1,0 +1,8 @@
+/var/log/openvpn-routed/*.log{
+    monthly
+    rotate 6
+    compress
+    copytruncate
+    missingok
+}
+

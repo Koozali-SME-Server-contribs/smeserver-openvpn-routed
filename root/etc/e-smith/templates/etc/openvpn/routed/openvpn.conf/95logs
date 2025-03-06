@@ -1,0 +1,10 @@
+status-version 2
+status bridge-status.txt
+{
+	#suppress-timestamps
+        my $OUT = '';
+        my $verb = ${'openvpn-routed'}{Verbose} || '3';
+        $OUT .= "verb $verb\n";
+}
+log-append /var/log/openvpn-routed/openvpn-routed.log
+

@@ -1,0 +1,9 @@
+{
+    my $net = ${'openvpn-routed'}{'Network'} || '192.168.29.0/255.255.255.0';
+    my ($addr,$mask) = split /\//, $net;
+    $OUT = "server $addr $mask\n";
+}
+topology subnet
+
+up /etc/openvpn/routed/bin/up
+script-security 2

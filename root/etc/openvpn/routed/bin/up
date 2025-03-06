@@ -1,0 +1,12 @@
+#!/bin/bash
+
+net=$(/sbin/e-smith/db configuration getprop openvpn-routed Network || echo '192.168.29.0/255.255.255.0')
+addr=${net%%/*}
+mask=${net#*/}
+
+db=$(/sbin/e-smith/db networks getprop $addr VPNRouted)
+if [ -z $db ]; then
+    /sbin/e-smith/db networks set $addr network Mask $mask VPNRouted yes Removable no
+    /sbin/e-smith/signal-event network-create $addr
+fi
+exit 0

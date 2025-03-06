@@ -1,0 +1,4 @@
+{
+    my $pass = ${'openvpn-routed'}{'ManagementPassword'} || 'secret';
+    $OUT = "$pass";
+}
