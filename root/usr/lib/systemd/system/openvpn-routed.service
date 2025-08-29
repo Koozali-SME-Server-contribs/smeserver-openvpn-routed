@@ -1,11 +1,17 @@
 [Unit]
 Description=OpenVPN Server routed for Roadwariors
 After=network.service
+ConditionPathExists=/etc/openvpn/routed/priv/key.pem
+ConditionPathExists=/etc/openvpn/routed/pub/cert.pem
+ConditionPathExists=/etc/openvpn/routed/pub/cacert.pem
+ConditionPathExists=/etc/openvpn/routed/pub/dh.pem
+# /etc/openvpn/routed/priv/takey.pem is optional
 
 [Service]
 Type=notify
 PrivateTmp=true
 WorkingDirectory=/etc/openvpn/routed
+PermissionsStartOnly=true
 
 ExecStartPre=-/sbin/e-smith/service-status 'openvpn-routed'
 ExecStartPre=-/sbin/e-smith/systemd/openvpn-routed

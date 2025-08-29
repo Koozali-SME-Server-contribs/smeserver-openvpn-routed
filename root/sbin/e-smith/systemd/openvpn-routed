@@ -24,7 +24,12 @@ if [[ ! -f /etc/openvpn/routed/pub/cacrl.pem && -f /etc/openvpn/bridge/pub/cacrl
     /sbin/e-smith/expand-template /etc/openvpn/routed/openvpn.conf 
   fi
 fi
-chmod 0600 /etc/openvpn/routed/priv/*
-chmod 0644 /etc/openvpn/routed/pub/*
-chown root:admin /etc/openvpn/routed/priv/*
-chown root:admin /etc/openvpn/routed/pub/*
+
+if [ ! -z "$( ls -A '/etc/openvpn/routed/priv/' )" ]; then
+    chmod 0600 /etc/openvpn/routed/priv/*
+    chown root:admin /etc/openvpn/routed/priv/* 
+fi
+if [ ! -z "$( ls -A '/etc/openvpn/routed/pub/' )" ]; then
+    chmod 0644 /etc/openvpn/routed/pub/*
+    chown root:admin /etc/openvpn/routed/pub/*
+fi
