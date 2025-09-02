@@ -4,7 +4,7 @@
 Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for routed mode
 Name: smeserver-openvpn-routed
 %define version 0.1.6
-%define release 10
+%define release 11
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -26,7 +26,7 @@ to have a full working openvpn server running in routed mode.
 
 
 %changelog
-* Tue Sep 02 2025 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-10.sme
+* Tue Sep 02 2025 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-11.sme
 - set lzo compression as disabled [SME: 13123]
 - set default hmac sha256 and ciphers AES-256-GCM [SME: 13115]
   remove BF-CBC

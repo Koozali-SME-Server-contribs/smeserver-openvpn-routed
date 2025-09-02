@@ -26,9 +26,7 @@ if [[ ! -f /etc/openvpn/routed/pub/cacrl.pem && -f /etc/openvpn/bridge/pub/cacrl
 fi
 
 # to use localtime to log
-/usr/bin/cp -f /etc/localtime /etc/openvpn/routed/etc/
-mkdir -p /etc/openvpn/routed/usr/share
-cp -af /usr/share/zoneinfo /etc/openvpn/routed/usr/share
+/usr/bin/cp -L /etc/localtime /etc/openvpn/routed/etc/
 
 if [ ! -z "$( ls -A '/etc/openvpn/routed/priv/' )" ]; then
     chmod 0600 /etc/openvpn/routed/priv/*
