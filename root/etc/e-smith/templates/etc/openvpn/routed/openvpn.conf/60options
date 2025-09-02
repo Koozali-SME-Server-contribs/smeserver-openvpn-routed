@@ -3,11 +3,10 @@
 
 my $tunMtu = ${'openvpn-routed'}{Mtu} || '';
 my $fragment = ${'openvpn-routed'}{Fragment} || '';
-my $redirectGW = ${'openvpn-routed'}{RedirectGateway} || '';
 my $proto = ${'openvpn-routed'}{Protocol} || 'udp';
 my $duplicate = ${'openvpn-routed'}{DuplicateCN} || 'disabled';
 my $passtos = ${'openvpn-routed'}{PassTOS} || 'enabled';
-my $compress = ${'openvpn-routed'}{Compression} || 'enabled';
+my $compress = ${'openvpn-routed'}{Compression} || 'disabled';
 
 if ($proto eq 'tcp'){
     $mtuTest = 'disabled';

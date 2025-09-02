@@ -25,6 +25,11 @@ if [[ ! -f /etc/openvpn/routed/pub/cacrl.pem && -f /etc/openvpn/bridge/pub/cacrl
   fi
 fi
 
+# to use localtime to log
+/usr/bin/cp -f /etc/localtime /etc/openvpn/routed/etc/
+mkdir -p /etc/openvpn/routed/usr/share
+cp -af /usr/share/zoneinfo /etc/openvpn/routed/usr/share
+
 if [ ! -z "$( ls -A '/etc/openvpn/routed/priv/' )" ]; then
     chmod 0600 /etc/openvpn/routed/priv/*
     chown root:admin /etc/openvpn/routed/priv/* 
@@ -33,3 +38,4 @@ if [ ! -z "$( ls -A '/etc/openvpn/routed/pub/' )" ]; then
     chmod 0644 /etc/openvpn/routed/pub/*
     chown root:admin /etc/openvpn/routed/pub/*
 fi
+exit 0
