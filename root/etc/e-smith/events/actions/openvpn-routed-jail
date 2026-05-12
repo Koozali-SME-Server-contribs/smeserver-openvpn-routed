@@ -4,4 +4,4 @@
 
 #be sure we have the needed timezone
 /bin/cp -L /etc/localtime  /etc/openvpn/routed/etc
-
+/bin/cp -L /etc/resolv.conf /etc/openvpn/routed/etc
