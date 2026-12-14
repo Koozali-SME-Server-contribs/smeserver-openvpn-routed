@@ -1,0 +1,286 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-openvpn-routed\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ovr_FORM_TITLE"
+msgstr "Configuration du démon OpenVPN en mode routé"
+
+msgid "ovr_DESC_FIRST_PAGE"
+msgstr "Cette page vous permet de gérer votre serveur OpenVPN en mode routé.<br>En mode routé, les clients VPN obtiennent une adresse IP du réseau virtuel du VPN et accèdent à vos réseaux locaux par routage."
+
+msgid "ovr_LABEL_STATUS"
+msgstr "État du service"
+
+msgid "ovr_LINK"
+msgstr "État de la liaison"
+
+msgid "ovr_LABEL_AUTH_TYPE"
+msgstr "Mode d'authentification"
+
+msgid "ovr_LABEL_NETWORK"
+msgstr "Réseau VPN"
+
+msgid "ovr_LABEL_PORT"
+msgstr "Protocole et port"
+
+msgid "ovr_LABEL_CRT_STATUS"
+msgstr "État des certificats"
+
+msgid "ovr_LABEL_HMAC"
+msgstr "Algorithme HMAC"
+
+msgid "ovr_LABEL_CIPHER"
+msgstr "Algorithme de chiffrement"
+
+msgid "ovr_CRT_CONFIG_ERROR"
+msgstr "La configuration des certificats ne semble pas correct, veuillez la vérifier."
+
+msgid "ovr_CRT_CONFIG_OK"
+msgstr "Les certificats sont en place"
+
+msgid "ovr_BRIDGE_COPY_DESC"
+msgstr "Les certificats de ce service ne sont pas encore configurés, mais un service openvpn-bridge avec des certificats configurés a été trouvé.<br>Vous pouvez copier sa configuration (certificats et port UDP 1195) dans openvpn-routed. Cela exécutera :<br>config setprop openvpn-routed UDPPort 1195<br>cp -a /etc/openvpn/bridge/priv /etc/openvpn/bridge/pub /etc/openvpn/routed/<br>signal-event openvpn-routed-update"
+
+msgid "ovr_BRIDGE_COPY_BUTTON"
+msgstr "Copier la configuration depuis openvpn-bridge"
+
+msgid "ovr_BRIDGE_COPY_SUCCESS"
+msgstr "La configuration d'openvpn-bridge a été copiée"
+
+msgid "ovr_BRIDGE_COPY_ERROR"
+msgstr "Une erreur est survenue lors de la copie de la configuration d'openvpn-bridge"
+
+msgid "ovr_BRIDGE_NO_CERTS"
+msgstr "Aucun certificat utilisable n'a été trouvé dans /etc/openvpn/bridge"
+
+msgid "ovr_DESC_SHOW_CLIENTS_BUTTON"
+msgstr "Afficher les clients connectés"
+
+msgid "ovr_SHOW_SAMPLE_CONFIG"
+msgstr "Afficher un fichier de configuration client fonctionnel"
+
+msgid "ovr_DESC_CONFIG_BUTTON"
+msgstr "Configuration du service"
+
+msgid "ovr_DESC_CRT_CONFIG_BUTTON"
+msgstr "Configuration des certificats"
+
+msgid "ovr_DESC_CONFIG_PAGE"
+msgstr "Cette page vous permet de configurer le service"
+
+msgid "ovr_DESC_STATUS"
+msgstr "Voulez-vous activer le service ?"
+
+msgid "ovr_LABEL_PROTO"
+msgstr "Protocole"
+
+msgid "ovr_DESC_PROTO"
+msgstr "Le protocole utilisé par le tunnel VPN. UDP est la valeur recommandée par défaut, n'utilisez TCP que si UDP est bloqué sur votre réseau"
+
+msgid "ovr_LABEL_UDPPORT"
+msgstr "Port UDP"
+
+msgid "ovr_DESC_UDPPORT"
+msgstr "Le port UDP sur lequel le serveur écoute lorsque le protocole est UDP"
+
+msgid "ovr_LABEL_TCPPORT"
+msgstr "Port TCP"
+
+msgid "ovr_DESC_TCPPORT"
+msgstr "Le port TCP sur lequel le serveur écoute lorsque le protocole est TCP"
+
+msgid "ovr_LABEL_NETWORK"
+msgstr "Réseau VPN"
+
+msgid "ovr_DESC_NETWORK"
+msgstr "Le réseau virtuel utilisé pour les clients VPN, sous la forme adresse/masque (par exemple 192.168.29.0/255.255.255.0).<br>Ce réseau ne doit pas chevaucher vos réseaux locaux"
+
+msgid "ovr_DESC_AUTH_TYPE"
+msgstr "Choisissez le mode d'authentification des clients. Le mode \"certificat uniquement\" peut être utile si vous avez besoin de connecter certaines machines sans intervention humaine, mais il n'offre pas la même sécurité que le mode \"certificat et nom d'utilisateur/mot de passe\""
+
+msgid "ovr_CRT_ONLY"
+msgstr "Certificat uniquement"
+
+msgid "ovr_CRT_WITH_PASS"
+msgstr "Certificat et nom d'utilisateur/mot de passe"
+
+msgid "ovr_DESC_HMAC"
+msgstr "HMAC fait partie du chiffrement du canal de données d'openvpn (là où circulent vos données) après le chiffrement par le cipher. La valeur par défaut est SHA256. Ce paramètre doit être identique sur le serveur et le client"
+
+msgid "ovr_DESC_CIPHER"
+msgstr "Le cipher utilisé pour le canal de données d'openvpn. La valeur par défaut est AES-256-GCM. Ce paramètre doit être identique sur le serveur et le client."
+
+msgid "ovr_LABEL_GW_REDIRECTION"
+msgstr "Redirection de passerelle"
+
+msgid "ovr_DESC_GW_REDIRECTION"
+msgstr "La redirection de passerelle redirigera tout le trafic des clients à travers le VPN. Cela permet de protéger les données lorsque les clients se connectent depuis des réseaux non sécurisés comme des points d'accès WiFi. Attention : l'activation de cette option peut ralentir votre accès internet (à la fois pour votre client, et pour vos réseaux locaux)"
+
+msgid "ovr_LABEL_PUSH_NETS"
+msgstr "Pousser les réseaux locaux"
+
+msgid "ovr_DESC_PUSH_NETS"
+msgstr "Si activé, les routes vers vos réseaux locaux sont poussées vers les clients VPN"
+
+msgid "ovr_LABEL_COMP"
+msgstr "Compression LZO"
+
+msgid "ovr_DESC_COMP"
+msgstr "La compression LZO était un standard pour faciliter l'usage du VPN, mais elle est connue comme un risque de sécurité. Le nouveau standard est de la désactiver.<br>Vous ne devriez l'activer que si l'autre extrémité l'exige et que vous n'avez aucun moyen de la désactiver"
+
+msgid "ovr_LABEL_DUP_CN"
+msgstr "Autoriser les certificats en double"
+
+msgid "ovr_DESC_DUP_CN"
+msgstr "Si activé, plusieurs clients peuvent se connecter simultanément avec le même certificat (duplicate-cn). Cela devrait rester désactivé sauf besoin réel"
+
+msgid "ovr_LABEL_MAX_CLIENTS"
+msgstr "Nombre maximum de clients"
+
+msgid "ovr_DESC_MAX_CLIENTS"
+msgstr "Le nombre maximum de clients connectés simultanément. Laissez vide pour aucune limite"
+
+msgid "ovr_LABEL_CONF_REQUIRED"
+msgstr "Exiger une entrée de configuration client"
+
+msgid "ovr_DESC_CONF_REQUIRED"
+msgstr "Si activé, seuls les clients ayant un fichier de configuration dans le répertoire ccd peuvent se connecter (ccd-exclusive)"
+
+msgid "ovr_DESC_CRT_CONFIG_PAGE"
+msgstr "Cette page vous permet de configurer les certificats utilisés par le démon OpenVPN. Pour fonctionner, OpenVPN a besoin des fichiers suivants :<br>- Un certificat d'une autorité de certification (CA). C'est lui qui permettra de vérifier que les clients sont de confiance<br>- Un certificat serveur. C'est lui qui sera présenté aux clients<br>- Une clef secrète associée au certificat du serveur<br>- Un fichier de paramètre Diffie-Helman. Il permettra l'échange de clef de session<br>- (Optionnel) Une clef partagée. Cette clef permet d'utiliser une authentification TLS supplémentaire<br>- (Optionnel) Une liste de révocation de certificats (CRL), qui peut être mise à jour depuis une URL"
+
+msgid "ovr_LABEL_CRL_URL"
+msgstr "URL de mise à jour de la CRL"
+
+msgid "ovr_DESC_CRL_URL"
+msgstr "Entrez l'URL pour mettre à jour la CRL. (si phpki tourne sur le même serveur, vous pouvez garder la valeur par défaut)"
+
+msgid "ovr_LABEL_CA_PEM"
+msgstr "Certificat de l'AC"
+
+msgid "ovr_DESC_CA_PEM"
+msgstr "Copiez ici le certificat de l'autorité de certification (cacert.pem) au format pem"
+
+msgid "ovr_LABEL_CRT_PEM"
+msgstr "Certificat du serveur"
+
+msgid "ovr_DESC_CRT_PEM"
+msgstr "Copiez ici le certificat du serveur au format pem"
+
+msgid "ovr_LABEL_KEY_PEM"
+msgstr "Clef privée du serveur"
+
+msgid "ovr_DESC_KEY_PEM"
+msgstr "Copiez ici la clef secrète associée au certificat ci-dessus, au format pem"
+
+msgid "ovr_LABEL_DH_PEM"
+msgstr "Paramètres DH"
+
+msgid "ovr_DESC_DH_PEM"
+msgstr "Copiez ici les paramètres Diffie-Helman"
+
+msgid "ovr_LABEL_TA_PEM"
+msgstr "Clef statique"
+
+msgid "ovr_DESC_TA_PEM"
+msgstr "Copiez ici la clef statique partagée. Cette clef sera utilisée pour une authentification supplémentaire. Cette clef est optionnelle mais elle peut renforcer la sécurité"
+
+msgid "ovr_SUCCESS"
+msgstr "Les nouveaux paramètres ont été appliqués avec succès"
+
+msgid "ovr_NOT_A_VALID_URL"
+msgstr "\"[_1]\" n'est pas une URL valide"
+
+msgid "ovr_NOT_A_VALID_IP"
+msgstr "Veuillez entrer une adresse IP valide"
+
+msgid "ovr_NOT_A_VALID_NET"
+msgstr "Veuillez entrer un réseau valide sous la forme adresse/masque (par exemple 192.168.29.0/255.255.255.0)"
+
+msgid "ovr_NOT_A_VALID_PORT"
+msgstr "Veuillez entrer un numéro de port valide (1-65535)"
+
+msgid "ovr_NOT_A_VALID_NUM"
+msgstr "Veuillez entrer un nombre valide"
+
+msgid "ovr_ERROR_OPEN_CA"
+msgstr "Impossible d'ouvrir le fichier du certificat de l'AC en écriture"
+
+msgid "ovr_ERROR_OPEN_CRT"
+msgstr "Impossible d'ouvrir le fichier du certificat du serveur en écriture"
+
+msgid "ovr_ERROR_OPEN_KEY"
+msgstr "Impossible d'ouvrir le fichier de la clef privée du serveur en écriture"
+
+msgid "ovr_ERROR_OPEN_DH"
+msgstr "Impossible d'ouvrir le fichier des paramètres Diffie-Hellman en écriture"
+
+msgid "ovr_ERROR_OPEN_TA"
+msgstr "Impossible d'ouvrir le fichier de la clef statique partagée en écriture"
+
+msgid "ovr_DESC_DISPLAY_CLIENT_CONF"
+msgstr "Ceci est un exemple de fichier de configuration sur les postes clients.<br>Vous devez également fournir au client les fichiers de certification (certificat de l'AC, certificat utilisateur et clef privée de l'utilisateur, ou un bundle PKCS12 les contenant)."
+
+msgid "ovr_DESC_CONNECTED_CLIENTS_PAGE"
+msgstr "Cette page vous permet de voir les clients effectivement connectés"
+
+msgid "ovr_REFRESH"
+msgstr "Rafraîchir"
+
+msgid "ovr_ERROR_CONNECT_TO_MANAGER"
+msgstr "Une erreur est survenue lors de la connexion à l'interface de contrôle. Vérifiez que le service est activé."
+
+msgid "ovr_NO_CLIENTS_CONNECTED"
+msgstr "Il n'y a aucun client connecté actuellement."
+
+msgid "ovr_COMMON_NAME"
+msgstr "Nom Commun"
+
+msgid "ovr_REAL_IP"
+msgstr "Adresse IP réelle"
+
+msgid "ovr_VIRTUAL_IP"
+msgstr "Adresse IP VPN"
+
+msgid "ovr_SENT"
+msgstr "Bits envoyés"
+
+msgid "ovr_RECEIVED"
+msgstr "Bits reçus"
+
+msgid "ovr_CONNECTED_SINCE"
+msgstr "Connecté depuis"
+
+msgid "ovr_DISCONNECT"
+msgstr "Déconnecter"
+
+msgid "ovr_DESC_CLIENT_DISCONECT_PAGE"
+msgstr "Vous allez déconnecter cet utilisateur. Êtes-vous sûr de vouloir continuer ?"
+
+msgid "ovr_CLIENT_DISCONNECTED"
+msgstr "Le client a été déconnecté"
+
+msgid "ovr_BAD_VALUE"
+msgstr "Valeur incorrecte"
+
+msgid "ovr_CANCELED"
+msgstr "Annulé"
+
+msgid "ovr_ERROR_OCCURED"
+msgstr "Une erreur est survenue"
+
+msgid "ovr_UP"
+msgstr "Actif"
+
+msgid "ovr_SYSTEMD_RETURNED"
+msgstr "Systemd indique l'état du service comme"
+
+msgid "ovr_ERROR"
+msgstr "Erreur"
+
+msgid "ovr_CHANGEME_INSECURE"
+msgstr "Veuillez changer ce paramètre non sécurisé"

@@ -1,0 +1,80 @@
+<div id='ovr_crt'>
+
+  <p><%= $c->ovr_txt(l 'ovr_DESC_CRT_CONFIG_PAGE') %><br></p>
+
+  %= form_for '/openvpnrouted/display' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CRT'
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_CRL_URL'
+      </span><span class=data>
+        % param 'crl_url' => $ovr_datas->{crl_url} unless param 'crl_url';
+        %= text_field 'crl_url', class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_CRL_URL' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_CA_PEM'
+      </span><span class=data>
+        %= text_area 'ca_pem' => begin
+<%= $ovr_datas->{ca_pem} %>
+        % end
+        <br><span class="description"><%= l 'ovr_DESC_CA_PEM' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_CRT_PEM'
+      </span><span class=data>
+        %= text_area 'crt_pem' => begin
+<%= $ovr_datas->{crt_pem} %>
+        % end
+        <br><span class="description"><%= l 'ovr_DESC_CRT_PEM' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_KEY_PEM'
+      </span><span class=data>
+        %= text_area 'key_pem' => begin
+<%= $ovr_datas->{key_pem} %>
+        % end
+        <br><span class="description"><%= l 'ovr_DESC_KEY_PEM' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_DH_PEM'
+      </span><span class=data>
+        %= text_area 'dh_pem' => begin
+<%= $ovr_datas->{dh_pem} %>
+        % end
+        <br><span class="description"><%= l 'ovr_DESC_DH_PEM' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_TA_PEM'
+      </span><span class=data>
+        %= text_area 'ta_pem' => begin
+<%= $ovr_datas->{ta_pem} %>
+        % end
+        <br><span class="description"><%= l 'ovr_DESC_TA_PEM' %></span>
+      </span>
+    </p>
+
+    %= submit_button l('SAVE'), class => 'action'
+  % end
+
+  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
+</div>

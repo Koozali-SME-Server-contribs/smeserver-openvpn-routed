@@ -4,7 +4,7 @@
 Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for routed mode
 Name: smeserver-openvpn-routed
 %define version 0.1.6
-%define release 12
+%define release 13
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -18,7 +18,7 @@ BuildRequires: e-smith-devtools
 
 Requires: e-smith-base
 Requires: openvpn
-#Requires: perl(Net::OpenVPN::Manage)
+Requires: perl(Net::OpenVPN::Manage)
 
 %description
 This package contains all the needed scripts and templates
@@ -26,6 +26,10 @@ to have a full working openvpn server running in routed mode.
 
 
 %changelog
+* Mon Dec 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-13.sme
+- add smanager (SM2) panel for openvpn-routed [SME: 13127]
+  inspired from openvpn-bridge smanager panel 
+
 * Tue May 12 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-12.sme
 - add dns resolution in jail
 

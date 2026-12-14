@@ -1,0 +1,154 @@
+<div id='ovr_cfg'>
+
+  <p><%= l 'ovr_DESC_CONFIG_PAGE' %><br></p>
+
+  %= form_for '/openvpnrouted/display' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CFG'
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_STATUS'
+      </span><span class=data>
+        %= selected_field 'srvstatus' => [ [ ( l 'ENABLED' ) => 'enabled' ], [ ( l 'DISABLED' ) => 'disabled' ] ], $ovr_datas->{status}, class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_STATUS' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_PROTO'
+      </span><span class=data>
+        % param 'proto' => $ovr_datas->{proto} unless param 'proto';
+        %= select_field 'proto' => [ [ 'UDP' => 'udp' ], [ 'TCP' => 'tcp' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_PROTO' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_UDPPORT'
+      </span><span class=data>
+        % param 'udp_port' => $ovr_datas->{udp_port} unless param 'udp_port';
+        %= text_field 'udp_port', class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_UDPPORT' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_TCPPORT'
+      </span><span class=data>
+        % param 'tcp_port' => $ovr_datas->{tcp_port} unless param 'tcp_port';
+        %= text_field 'tcp_port', class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_TCPPORT' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_NETWORK'
+      </span><span class=data>
+        % param 'network' => $ovr_datas->{network} unless param 'network';
+        %= text_field 'network', class => 'input';
+        <br><span class="description"><%= $c->ovr_txt(l 'ovr_DESC_NETWORK') %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_AUTH_TYPE'
+      </span><span class=data>
+        % param 'auth_type' => $ovr_datas->{auth_type} unless param 'auth_type';
+        %= select_field 'auth_type' => [ [ ( l 'ovr_CRT_ONLY' ) => 'CrtOnly' ], [ ( l 'ovr_CRT_WITH_PASS' ) => 'CrtWithPass' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_AUTH_TYPE' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_HMAC'
+      </span><span class=data>
+        % param 'hmac' => $ovr_datas->{hmac} unless param 'hmac';
+        %= select_field 'hmac' => [ map { [ $_ => $_ ] } ( 'SHA512', 'SHA384', 'SHA256', 'SHA224', 'SHA1', 'MD5' ) ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_HMAC' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_CIPHER'
+      </span><span class=data>
+        % param 'cipher' => $ovr_datas->{cipher} unless param 'cipher';
+        %= select_field 'cipher' => [ map { [ $_ => $_ ] } ( 'AES-256-GCM', 'AES-256-CBC', 'AES-192-GCM', 'AES-192-CBC', 'AES-128-GCM', 'AES-128-CBC', 'CAMELLIA-256-CBC', 'CAMELLIA-192-CBC', 'CAMELLIA-128-CBC', 'SEED-CBC' ) ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_CIPHER' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_GW_REDIRECTION'
+      </span><span class=data>
+        % param 'redirect_gw' => $ovr_datas->{redirect_gw} unless param 'redirect_gw';
+        %= select_field 'redirect_gw' => [ [ ( l 'DISABLED' ) => 'disabled' ], [ ( l 'ENABLED' ) => 'enabled' ] ], class => 'input';
+        <br><span class="description"><%= $c->ovr_txt(l 'ovr_DESC_GW_REDIRECTION') %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_PUSH_NETS'
+      </span><span class=data>
+        % param 'push_nets' => $ovr_datas->{push_nets} unless param 'push_nets';
+        %= select_field 'push_nets' => [ [ ( l 'ENABLED' ) => 'enabled' ], [ ( l 'DISABLED' ) => 'disabled' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_PUSH_NETS' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_COMP'
+      </span><span class=data>
+        % param 'Compression' => $ovr_datas->{Compression} unless param 'Compression';
+        %= select_field 'Compression' => [ [ ( l 'DISABLED' ) => 'disabled' ], [ ( l 'ENABLED' ) => 'enabled' ] ], class => 'input';
+        <br><span class="description"><%= $c->ovr_txt(l 'ovr_DESC_COMP') %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_DUP_CN'
+      </span><span class=data>
+        % param 'dup_cn' => $ovr_datas->{dup_cn} unless param 'dup_cn';
+        %= select_field 'dup_cn' => [ [ ( l 'DISABLED' ) => 'disabled' ], [ ( l 'ENABLED' ) => 'enabled' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_DUP_CN' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_MAX_CLIENTS'
+      </span><span class=data>
+        % param 'max_clients' => $ovr_datas->{max_clients} unless param 'max_clients';
+        %= text_field 'max_clients', class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_MAX_CLIENTS' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_CONF_REQUIRED'
+      </span><span class=data>
+        % param 'conf_required' => $ovr_datas->{conf_required} unless param 'conf_required';
+        %= select_field 'conf_required' => [ [ ( l 'DISABLED' ) => 'disabled' ], [ ( l 'ENABLED' ) => 'enabled' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_CONF_REQUIRED' %></span>
+      </span>
+    </p>
+
+    %= submit_button l('SAVE'), class => 'action'
+  % end
+
+  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
+</div>

@@ -1,0 +1,26 @@
+/*
+ * openvpnrouted panel specific styles.
+ * Linked explicitly by templates/openvpnrouted.html.ep (the per-controller
+ * auto-link only exists in recent smanager layouts).
+ */
+
+.ovr-error {
+	color: red;
+	padding: 2px;
+	font-weight: bold;
+}
+
+.ovr-ok {
+	color: green;
+	padding: 2px;
+	font-weight: bold;
+}
+
+span.data  textarea {
+width: 597px;
+height: 233px;
+}
+
+span.data  input {
+width: 597px;
+}

@@ -1,0 +1,13 @@
+<div id='ovr_conf'>
+
+  <p><%= $c->ovr_txt(l 'ovr_DESC_DISPLAY_CLIENT_CONF') %><br></p>
+
+  %= text_area 'config_file' => (readonly => 'readonly', rows => 30, cols => 100) => begin
+<%= $ovr_datas->{conf} %>
+  % end
+
+  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
+</div>

@@ -1,0 +1,54 @@
+<div id='ovr_clients'>
+
+  <p><%= l 'ovr_DESC_CONNECTED_CLIENTS_PAGE' %><br></p>
+
+  %= form_for '/openvpnrouted' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CLT'
+    %= submit_button l('ovr_REFRESH'), class => 'action'
+  % end
+
+  % unless ( defined $ovr_datas->{clients} ) {
+    <div class='sme-error'><%= l 'ovr_ERROR_CONNECT_TO_MANAGER' %></div>
+  % } elsif ( scalar @{$ovr_datas->{clients}} == 0 ) {
+    <b><%= l 'ovr_NO_CLIENTS_CONNECTED' %></b>
+  % } else {
+  <table class="sme-border"><tbody>
+      <tr>
+        <th class='sme-border'>
+          %= l 'ovr_COMMON_NAME'
+        </th><th class='sme-border'>
+          %= l 'ovr_REAL_IP'
+        </th><th class='sme-border'>
+          %= l 'ovr_VIRTUAL_IP'
+        </th><th class='sme-border'>
+          %= l 'ovr_SENT'
+        </th><th class='sme-border'>
+          %= l 'ovr_RECEIVED'
+        </th><th class='sme-border'>
+          %= l 'ovr_CONNECTED_SINCE'
+        </th><th class='sme-border'>
+          %= l 'ovr_DISCONNECT'
+        </th>
+      </tr>
+      % foreach my $client (@{$ovr_datas->{clients}}) {
+        <tr>
+          %= t td => (class => 'sme-border') => $client->{cn}
+          %= t td => (class => 'sme-border') => $client->{realip}
+          %= t td => (class => 'sme-border') => $client->{virtip}
+          %= t td => (class => 'sme-border') => $client->{sent}
+          %= t td => (class => 'sme-border') => $client->{received}
+          %= t td => (class => 'sme-border') => $client->{since}
+          <td class='sme-border'>
+            % my $url = "/openvpnrouted/display?CsrfDef=TOKEN&trt=DSC&common_name=" . $client->{cn};
+            <a href="<%= $url %>"><%= l 'ovr_DISCONNECT' %></a>
+          </td>
+        </tr>
+      % }
+  </tbody></table>
+  % }
+
+  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
+</div>

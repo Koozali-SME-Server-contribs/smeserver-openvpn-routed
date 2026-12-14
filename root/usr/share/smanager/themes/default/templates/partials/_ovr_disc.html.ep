@@ -1,0 +1,25 @@
+<div id='ovr_disc'>
+
+  <p><%= l 'ovr_DESC_CLIENT_DISCONECT_PAGE' %><br></p>
+
+  %= form_for '/openvpnrouted/display' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'DSC'
+    %= hidden_field 'common_name' => $ovr_datas->{common_name}
+
+    <p>
+      <span class=label>
+        %= l 'ovr_COMMON_NAME'
+      </span><span class=data>
+        %= $ovr_datas->{common_name}
+      </span>
+    </p>
+
+    %= submit_button l('CANCEL'), name => 'cancel', class => 'action'
+    %= submit_button l('ovr_DISCONNECT'), name => 'disconnect', class => 'action'
+  % end
+
+  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
+</div>

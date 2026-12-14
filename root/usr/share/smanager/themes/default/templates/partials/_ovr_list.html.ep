@@ -1,0 +1,100 @@
+<div id='ovr_list'>
+
+  <p><%= $c->ovr_txt(l 'ovr_DESC_FIRST_PAGE') %><br></p>
+
+  <p><span class=label>
+      %= l 'ovr_LABEL_STATUS'
+    </span>
+    %= $ovr_datas->{status}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovr_LINK'
+    </span>
+    %= $ovr_datas->{link}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovr_LABEL_AUTH_TYPE'
+    </span>
+    %= $ovr_datas->{auth_type}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovr_LABEL_NETWORK'
+    </span>
+    %= $ovr_datas->{network}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovr_LABEL_PORT'
+    </span>
+    %= $ovr_datas->{port}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovr_LABEL_CRT_STATUS'
+    </span>
+    % if ($ovr_datas->{crt_ok}) {
+      <span class='ovr-ok'><%= $ovr_datas->{crt_status} %></span>
+    % } else {
+      <span class='ovr-error'><%= $c->ovr_txt($ovr_datas->{crt_status}) %></span>
+    % }
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovr_LABEL_HMAC'
+    </span>
+    % if ($ovr_datas->{hmac} !~ /(512|256|384|224)$/) {
+      <span class='ovr-error'><%= l 'ovr_CHANGEME_INSECURE' %>: <%= $ovr_datas->{hmac} %></span>
+    % } else {
+      %= $ovr_datas->{hmac}
+    % }
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovr_LABEL_CIPHER'
+    </span>
+    % if ($ovr_datas->{cipher} !~ /(128|192|256|512|SEED)/) {
+      <span class='ovr-error'><%= l 'ovr_CHANGEME_INSECURE' %>: <%= $ovr_datas->{cipher} %></span>
+    % } else {
+      %= $ovr_datas->{cipher}
+    % }
+    <br></p>
+
+  % if ($ovr_datas->{br_copy}) {
+  <hr class='sectionbar'/>
+
+  <div class='sme-warning'><%= $c->ovr_txt(l 'ovr_BRIDGE_COPY_DESC') %></div>
+
+  %= form_for '/openvpnrouted/display' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'BRC'
+    %= submit_button l('ovr_BRIDGE_COPY_BUTTON'), class => 'action'
+  % end
+  % }
+
+  <hr class='sectionbar'/>
+
+  %= form_for '/openvpnrouted' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CLT'
+    %= submit_button l('ovr_DESC_SHOW_CLIENTS_BUTTON'), class => 'action'
+  % end
+
+  %= form_for '/openvpnrouted' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CNF'
+    %= submit_button l('ovr_SHOW_SAMPLE_CONFIG'), class => 'action'
+  % end
+
+  <hr class='sectionbar'/>
+
+  %= form_for '/openvpnrouted' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CFG'
+    %= submit_button l('ovr_DESC_CONFIG_BUTTON'), class => 'action'
+  % end
+
+  %= form_for '/openvpnrouted' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CRT'
+    %= submit_button l('ovr_DESC_CRT_CONFIG_BUTTON'), class => 'action'
+  % end
+
+</div>
