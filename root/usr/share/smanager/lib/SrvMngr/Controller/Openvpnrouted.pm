@@ -66,12 +66,13 @@ sub do_display {
     if ($trt eq 'CFG') {
         $ovr_datas{'status'}        = get_prop('status', 'enabled');
         $ovr_datas{'proto'}         = get_prop('Protocol', 'udp');
-        $ovr_datas{'udp_port'}      = get_prop('UDPPort', '1194');
-        $ovr_datas{'tcp_port'}      = get_prop('TCPPort', '1194');
+        $ovr_datas{'port'}          = get_port();
         $ovr_datas{'network'}       = get_network();
         $ovr_datas{'auth_type'}     = get_prop('Authentication', 'CrtWithPass');
         $ovr_datas{'hmac'}          = get_current_hmac();
         $ovr_datas{'cipher'}        = get_current_cipher();
+        $ovr_datas{'hmac_opts'}     = get_digests_options($c);
+        $ovr_datas{'cipher_opts'}   = get_ciphers_options($c);
         $ovr_datas{'redirect_gw'}   = get_prop('RedirectGateway', 'disabled');
         $ovr_datas{'push_nets'}     = get_prop('PushLocalNetworks', 'enabled');
         $ovr_datas{'Compression'}   = get_prop('Compression', 'disabled');
@@ -220,6 +221,47 @@ sub get_proto_port {
     return "$proto/$port";
 } ## end sub get_proto_port
 
+#    return the port for the currently selected protocol
+sub get_port {
+    my $proto = get_prop('Protocol', 'udp');
+    return ($proto eq 'tcp') ? get_prop('TCPPort', '1194') : get_prop('UDPPort', '1194');
+} ## end sub get_port
+
+#    return the digests select options as [[label, value], ...]
+sub get_digests_options {
+    my ($c)        = @_;
+    my $suggested  = $c->l('ovr_SUGGESTED');
+    my $insecure   = $c->l('ovr_CHANGEME_INSECURE');
+    my %options    = (
+        'SHA512' => 'SHA512 (512)',
+        'SHA384' => 'SHA384 (384)',
+        'SHA256' => 'SHA256: ' . $suggested,
+        'SHA224' => 'SHA224 (224)',
+        'SHA1'   => 'SHA1 (160): ' . $insecure,
+        'MD5'    => 'MD5 (128): ' . $insecure,
+    );
+    return [ map { [ $options{$_} => $_ ] } sort keys %options ];
+} ## end sub get_digests_options
+
+#    return the ciphers select options as [[label, value], ...]
+sub get_ciphers_options {
+    my ($c)       = @_;
+    my $suggested = $c->l('ovr_SUGGESTED');
+    my %options   = (
+        'AES-128-CBC'      => 'AES-128-CBC (128 key, 128 block)',
+        'AES-128-GCM'      => 'AES-128-GCM (128 key, 128 block)',
+        'AES-192-CBC'      => 'AES-192-CBC (192 key, 128 block)',
+        'AES-192-GCM'      => 'AES-192-GCM (192 key, 128 block)',
+        'AES-256-CBC'      => 'AES-256-CBC (256 key, 128 block)',
+        'AES-256-GCM'      => 'AES-256-GCM (256 key, 128 block): ' . $suggested,
+        'CAMELLIA-128-CBC' => 'CAMELLIA-128-CBC (128 key, 128 block)',
+        'CAMELLIA-192-CBC' => 'CAMELLIA-192-CBC (192 key, 128 block)',
+        'CAMELLIA-256-CBC' => 'CAMELLIA-256-CBC (256 key, 128 block)',
+        'SEED-CBC'         => 'SEED-CBC (128 key, 128 block)',
+    );
+    return [ map { [ $options{$_} => $_ ] } sort keys %options ];
+} ## end sub get_ciphers_options
+
 #    return the status of the link as a localized string
 sub get_link_status {
     my ($c) = @_;
@@ -333,10 +375,9 @@ sub validate_settings {
     my $proto = $c->param('proto') || 'udp';
     return $c->l('ovr_BAD_VALUE') unless (($proto eq 'udp') || ($proto eq 'tcp'));
 
-    return $c->l('ovr_NOT_A_VALID_PORT') unless port_is_valid($c->param('udp_port'));
-    return $c->l('ovr_NOT_A_VALID_PORT') unless port_is_valid($c->param('tcp_port'));
+    return $c->l('ovr_NOT_A_VALID_PORT') unless port_is_valid($c->param('port'));
 
-    my $res = net_is_valid($c->param('network'));
+    my $res = net_is_valid($c, $c->param('network'));
     return $res unless $res eq 'OK';
 
     my $max_clients = $c->param('max_clients') || '';
@@ -345,30 +386,48 @@ sub validate_settings {
 } ## end sub validate_settings
 
 #    write the settings to the configuration database and raise the update event
+#    store a property unless it matches the default baked in the
+#    templates, in which case remove it: a future version changing the
+#    default then applies to this server, while the admin can still
+#    force an explicit value at any time
+sub set_or_default {
+    my ($prop, $value, $default) = @_;
+    my $rec = $cdb->get('openvpn-routed') or return;
+    if ((defined $value) && ($value ne '') && (!defined $default || $value ne $default)) {
+        $rec->set_prop($prop, $value);
+    } ## end if ((defined $value) && ($value ne '') && (!defined $default || ...))
+    else {
+        $rec->delete_prop($prop);
+    } ## end else [ if ((defined $value) && ($value ne '') && (!defined $default || ...)) ]
+    return;
+} ## end sub set_or_default
+
 sub apply_settings {
     my ($c) = @_;
-    $cdb->set_prop('openvpn-routed', 'status',             $c->param('srvstatus'));
-    $cdb->set_prop('openvpn-routed', 'Protocol',           $c->param('proto'));
-    $cdb->set_prop('openvpn-routed', 'UDPPort',            $c->param('udp_port'));
-    $cdb->set_prop('openvpn-routed', 'TCPPort',            $c->param('tcp_port'));
-    $cdb->set_prop('openvpn-routed', 'Network',            $c->param('network'));
-    $cdb->set_prop('openvpn-routed', 'Authentication',     $c->param('auth_type'));
-    $cdb->set_prop('openvpn-routed', 'RedirectGateway',    $c->param('redirect_gw'));
-    $cdb->set_prop('openvpn-routed', 'PushLocalNetworks',  $c->param('push_nets'));
-    $cdb->set_prop('openvpn-routed', 'Compression',        $c->param('Compression'));
-    $cdb->set_prop('openvpn-routed', 'DuplicateCN',        $c->param('dup_cn'));
-    $cdb->set_prop('openvpn-routed', 'ConfigRequired',     $c->param('conf_required'));
+    set_or_default('status',             $c->param('status'),        'enabled');
+    set_or_default('Protocol',           $c->param('proto'),         'udp');
 
-    if ($c->param('max_clients') =~ /^\d+$/) {
-        $cdb->set_prop('openvpn-routed', 'MaxClients', $c->param('max_clients'));
-    } ## end if ($c->param('max_clients') =~ /^\d+$/)
+    #    one single port field: store it for the selected protocol
+    #    and remove the other one so it falls back to its default
+    if ($c->param('proto') eq 'tcp') {
+        set_or_default('TCPPort', $c->param('port'), '1194');
+        set_or_default('UDPPort', undef,             '1194');
+    } ## end if ($c->param('proto') eq 'tcp')
     else {
-        my $rec = $cdb->get('openvpn-routed');
-        $rec->delete_prop('MaxClients') if $rec;
-    } ## end else [ if ($c->param('max_clients') =~ /^\d+$/) ]
+        set_or_default('UDPPort', $c->param('port'), '1194');
+        set_or_default('TCPPort', undef,             '1194');
+    } ## end else [ if ($c->param('proto') eq 'tcp') ]
 
-    $cdb->set_prop('openvpn-routed', 'HMAC',   $c->param('hmac'));
-    $cdb->set_prop('openvpn-routed', 'Cipher', $c->param('cipher'));
+    set_or_default('Network',            $c->param('network'),       '192.168.29.0/255.255.255.0');
+    set_or_default('Authentication',     $c->param('auth_type'),     'CrtWithPass');
+    set_or_default('RedirectGateway',    $c->param('redirect_gw'),   'disabled');
+    set_or_default('PushLocalNetworks',  $c->param('push_nets'),     'enabled');
+    set_or_default('Compression',        $c->param('Compression'),   'disabled');
+    set_or_default('DuplicateCN',        $c->param('dup_cn'),        'disabled');
+    set_or_default('ConfigRequired',     $c->param('conf_required'), 'disabled');
+    set_or_default('HMAC',               $c->param('hmac'),          'SHA256');
+    set_or_default('Cipher',             $c->param('cipher'),        'AES-256-GCM');
+    set_or_default('MaxClients',         $c->param('max_clients'),   '');
 
     system("/sbin/e-smith/signal-event", "openvpn-routed-update");
     return;

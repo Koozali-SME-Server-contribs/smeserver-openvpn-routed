@@ -81,17 +81,9 @@ msgstr "Protocole"
 msgid "ovr_DESC_PROTO"
 msgstr "Le protocole utilisé par le tunnel VPN. UDP est la valeur recommandée par défaut, n'utilisez TCP que si UDP est bloqué sur votre réseau"
 
-msgid "ovr_LABEL_UDPPORT"
-msgstr "Port UDP"
 
-msgid "ovr_DESC_UDPPORT"
-msgstr "Le port UDP sur lequel le serveur écoute lorsque le protocole est UDP"
 
-msgid "ovr_LABEL_TCPPORT"
-msgstr "Port TCP"
 
-msgid "ovr_DESC_TCPPORT"
-msgstr "Le port TCP sur lequel le serveur écoute lorsque le protocole est TCP"
 
 msgid "ovr_LABEL_NETWORK"
 msgstr "Réseau VPN"
@@ -284,3 +276,12 @@ msgstr "Erreur"
 
 msgid "ovr_CHANGEME_INSECURE"
 msgstr "Veuillez changer ce paramètre non sécurisé"
+
+msgid "ovr_LABEL_CFG_PORT"
+msgstr "Port"
+
+msgid "ovr_DESC_CFG_PORT"
+msgstr "Le port sur lequel le serveur écoute, pour le protocole sélectionné ci-dessus. Le port de l'autre protocole revient à sa valeur par défaut"
+
+msgid "ovr_SUGGESTED"
+msgstr "Valeur suggérée"

@@ -9,7 +9,8 @@
       <span class=label>
         %= l 'ovr_LABEL_STATUS'
       </span><span class=data>
-        %= selected_field 'srvstatus' => [ [ ( l 'ENABLED' ) => 'enabled' ], [ ( l 'DISABLED' ) => 'disabled' ] ], $ovr_datas->{status}, class => 'input';
+            % my @status_options = selected_field([[ ( l 'DISABLED' ) => 'disabled' ], [ ( l 'ENABLED' ) => 'enabled' ]  ], $ovr_datas->{status});
+            %= select_field 'status' => @status_options, class => 'input'
         <br><span class="description"><%= l 'ovr_DESC_STATUS' %></span>
       </span>
     </p>
@@ -26,21 +27,11 @@
 
     <p>
       <span class=label>
-        %= l 'ovr_LABEL_UDPPORT'
+        %= l 'ovr_LABEL_CFG_PORT'
       </span><span class=data>
-        % param 'udp_port' => $ovr_datas->{udp_port} unless param 'udp_port';
-        %= text_field 'udp_port', class => 'input';
-        <br><span class="description"><%= l 'ovr_DESC_UDPPORT' %></span>
-      </span>
-    </p>
-
-    <p>
-      <span class=label>
-        %= l 'ovr_LABEL_TCPPORT'
-      </span><span class=data>
-        % param 'tcp_port' => $ovr_datas->{tcp_port} unless param 'tcp_port';
-        %= text_field 'tcp_port', class => 'input';
-        <br><span class="description"><%= l 'ovr_DESC_TCPPORT' %></span>
+        % param 'port' => $ovr_datas->{port} unless param 'port';
+        %= text_field 'port', class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_CFG_PORT' %></span>
       </span>
     </p>
 
@@ -69,7 +60,7 @@
         %= l 'ovr_LABEL_HMAC'
       </span><span class=data>
         % param 'hmac' => $ovr_datas->{hmac} unless param 'hmac';
-        %= select_field 'hmac' => [ map { [ $_ => $_ ] } ( 'SHA512', 'SHA384', 'SHA256', 'SHA224', 'SHA1', 'MD5' ) ], class => 'input';
+        %= select_field 'hmac' => $ovr_datas->{hmac_opts}, class => 'input';
         <br><span class="description"><%= l 'ovr_DESC_HMAC' %></span>
       </span>
     </p>
@@ -79,7 +70,7 @@
         %= l 'ovr_LABEL_CIPHER'
       </span><span class=data>
         % param 'cipher' => $ovr_datas->{cipher} unless param 'cipher';
-        %= select_field 'cipher' => [ map { [ $_ => $_ ] } ( 'AES-256-GCM', 'AES-256-CBC', 'AES-192-GCM', 'AES-192-CBC', 'AES-128-GCM', 'AES-128-CBC', 'CAMELLIA-256-CBC', 'CAMELLIA-192-CBC', 'CAMELLIA-128-CBC', 'SEED-CBC' ) ], class => 'input';
+        %= select_field 'cipher' => $ovr_datas->{cipher_opts}, class => 'input';
         <br><span class="description"><%= l 'ovr_DESC_CIPHER' %></span>
       </span>
     </p>

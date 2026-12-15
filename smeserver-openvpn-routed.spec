@@ -4,7 +4,7 @@
 Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for routed mode
 Name: smeserver-openvpn-routed
 %define version 0.1.6
-%define release 13
+%define release 14
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -26,7 +26,7 @@ to have a full working openvpn server running in routed mode.
 
 
 %changelog
-* Mon Dec 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-13.sme
+* Mon Dec 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-14.sme
 - add smanager (SM2) panel for openvpn-routed [SME: 13127]
   inspired from openvpn-bridge smanager panel 
 
