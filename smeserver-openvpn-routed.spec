@@ -4,7 +4,7 @@
 Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for routed mode
 Name: smeserver-openvpn-routed
 %define version 0.1.6
-%define release 14
+%define release 15
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -26,6 +26,9 @@ to have a full working openvpn server running in routed mode.
 
 
 %changelog
+* Wed Dec 16 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-15.sme
+- remove /service/openvpn-routed dir [SME: 13922]
+
 * Mon Dec 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-14.sme
 - add smanager (SM2) panel for openvpn-routed [SME: 13127]
   inspired from openvpn-bridge smanager panel 
@@ -114,8 +117,6 @@ perl createlinks
 /bin/rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
   --file /sbin/e-smith/systemd/openvpn-routed 'attr(0755,root,root)' \
-  --file /var/service/openvpn-routed/run 'attr(0755,root,root)' \
-  --file /var/service/openvpn-routed/log/run 'attr(0755,root,root)' \
   --dir /var/log/openvpn-routed 'attr(0750,smelog,smelog)' \
   --dir /etc/openvpn/routed/pub 'attr(0755,root,root)' \
   --dir /etc/openvpn/routed/priv 'attr(0750,root,root)' \

@@ -6,14 +6,7 @@ safe_symlink("restart", "root/etc/e-smith/events/openvpn-routed-update/services2
 safe_symlink("restart", "root/etc/e-smith/events/network-create/services2adjust/openvpn-routed");
 safe_symlink("restart", "root/etc/e-smith/events/network-delete/services2adjust/openvpn-routed");
 
-#service_link_enhanced("openvpn-routed", "S80", "7");
-#service_link_enhanced("openvpn-routed", "K25", "6");
-#service_link_enhanced("openvpn-routed", "K25", "0");
 
-#safe_symlink("../daemontools" , 'root/etc/rc.d/init.d/supervise/openvpn-routed');
-safe_symlink("/var/service/openvpn-routed" , 'root/service/openvpn-routed');
-
-safe_touch("root/var/service/openvpn-routed/down");
 
 safe_touch("root/etc/e-smith/templates/etc/openvpn/routed/management-pass.txt/template-begin");
 safe_touch("root/etc/e-smith/templates/etc/openvpn/routed/management-pass.txt/template-end");
