@@ -353,6 +353,7 @@ sub copy_from_bridge {
     my ($c) = @_;
     return $c->l('ovr_BRIDGE_NO_CERTS') unless bridge_certs_available();
 
+    $cdb = esmith::ConfigDB::UTF8->open() || return $c->l('ovr_ERROR_OCCURED');
     unless ((-d '/etc/openvpn/routed/priv') && (-d '/etc/openvpn/routed/pub')) {
         return $c->l('ovr_ERROR_OCCURED');
     } ## end unless ((-d '/etc/openvpn/routed/priv') && (-d '/etc/openvpn/routed/pub'...))
@@ -386,48 +387,42 @@ sub validate_settings {
 } ## end sub validate_settings
 
 #    write the settings to the configuration database and raise the update event
-#    store a property unless it matches the default baked in the
-#    templates, in which case remove it: a future version changing the
-#    default then applies to this server, while the admin can still
-#    force an explicit value at any time
-sub set_or_default {
-    my ($prop, $value, $default) = @_;
-    my $rec = $cdb->get('openvpn-routed') or return;
-    if ((defined $value) && ($value ne '') && (!defined $default || $value ne $default)) {
-        $rec->set_prop($prop, $value);
-    } ## end if ((defined $value) && ($value ne '') && (!defined $default || ...))
-    else {
-        $rec->delete_prop($prop);
-    } ## end else [ if ((defined $value) && ($value ne '') && (!defined $default || ...)) ]
-    return;
-} ## end sub set_or_default
-
 sub apply_settings {
     my ($c) = @_;
-    set_or_default('status',             $c->param('status'),        'enabled');
-    set_or_default('Protocol',           $c->param('proto'),         'udp');
+    $cdb->set_prop('openvpn-routed', 'status',             $c->param('status'));
+    $cdb->set_prop('openvpn-routed', 'Protocol',           $c->param('proto'));
 
     #    one single port field: store it for the selected protocol
     #    and remove the other one so it falls back to its default
     if ($c->param('proto') eq 'tcp') {
-        set_or_default('TCPPort', $c->param('port'), '1194');
-        set_or_default('UDPPort', undef,             '1194');
+        $cdb->set_prop('openvpn-routed', 'TCPPort', $c->param('port'));
+        my $rec = $cdb->get('openvpn-routed');
+        $rec->delete_prop('UDPPort') if $rec;
     } ## end if ($c->param('proto') eq 'tcp')
     else {
-        set_or_default('UDPPort', $c->param('port'), '1194');
-        set_or_default('TCPPort', undef,             '1194');
+        $cdb->set_prop('openvpn-routed', 'UDPPort', $c->param('port'));
+        my $rec = $cdb->get('openvpn-routed');
+        $rec->delete_prop('TCPPort') if $rec;
     } ## end else [ if ($c->param('proto') eq 'tcp') ]
 
-    set_or_default('Network',            $c->param('network'),       '192.168.29.0/255.255.255.0');
-    set_or_default('Authentication',     $c->param('auth_type'),     'CrtWithPass');
-    set_or_default('RedirectGateway',    $c->param('redirect_gw'),   'disabled');
-    set_or_default('PushLocalNetworks',  $c->param('push_nets'),     'enabled');
-    set_or_default('Compression',        $c->param('Compression'),   'disabled');
-    set_or_default('DuplicateCN',        $c->param('dup_cn'),        'disabled');
-    set_or_default('ConfigRequired',     $c->param('conf_required'), 'disabled');
-    set_or_default('HMAC',               $c->param('hmac'),          'SHA256');
-    set_or_default('Cipher',             $c->param('cipher'),        'AES-256-GCM');
-    set_or_default('MaxClients',         $c->param('max_clients'),   '');
+    $cdb->set_prop('openvpn-routed', 'Network',            $c->param('network'));
+    $cdb->set_prop('openvpn-routed', 'Authentication',     $c->param('auth_type'));
+    $cdb->set_prop('openvpn-routed', 'RedirectGateway',    $c->param('redirect_gw'));
+    $cdb->set_prop('openvpn-routed', 'PushLocalNetworks',  $c->param('push_nets'));
+    $cdb->set_prop('openvpn-routed', 'Compression',        $c->param('Compression'));
+    $cdb->set_prop('openvpn-routed', 'DuplicateCN',        $c->param('dup_cn'));
+    $cdb->set_prop('openvpn-routed', 'ConfigRequired',     $c->param('conf_required'));
+
+    if ($c->param('max_clients') =~ /^\d+$/) {
+        $cdb->set_prop('openvpn-routed', 'MaxClients', $c->param('max_clients'));
+    } ## end if ($c->param('max_clients') =~ /^\d+$/)
+    else {
+        my $rec = $cdb->get('openvpn-routed');
+        $rec->delete_prop('MaxClients') if $rec;
+    } ## end else [ if ($c->param('max_clients') =~ /^\d+$/) ]
+
+    $cdb->set_prop('openvpn-routed', 'HMAC',   $c->param('hmac'));
+    $cdb->set_prop('openvpn-routed', 'Cipher', $c->param('cipher'));
 
     system("/sbin/e-smith/signal-event", "openvpn-routed-update");
     return;

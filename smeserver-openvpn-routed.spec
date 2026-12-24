@@ -4,7 +4,7 @@
 Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for routed mode
 Name: smeserver-openvpn-routed
 %define version 0.1.6
-%define release 15
+%define release 16
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -26,6 +26,9 @@ to have a full working openvpn server running in routed mode.
 
 
 %changelog
+* Thu Dec 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-16.sme
+- fix missin db config openning [SME: 13127]
+
 * Wed Dec 16 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-15.sme
 - remove /service/openvpn-routed dir [SME: 13922]
 
