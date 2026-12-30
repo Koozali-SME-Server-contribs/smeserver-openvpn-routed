@@ -57,6 +57,16 @@
 
     <p>
       <span class=label>
+        %= l 'ovr_LABEL_TLS_MODE'
+      </span><span class=data>
+        % param 'tls_mode' => $ovr_datas->{tls_mode} unless param 'tls_mode';
+        %= select_field 'tls_mode' => [ [ ( l 'ovr_TLS_AUTH' ) => 'tls-auth' ], [ ( l 'ovr_TLS_CRYPT' ) => 'tls-crypt' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_TLS_MODE' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
         %= l 'ovr_LABEL_HMAC'
       </span><span class=data>
         % param 'hmac' => $ovr_datas->{hmac} unless param 'hmac';
@@ -138,7 +148,7 @@
     %= submit_button l('SAVE'), class => 'action'
   % end
 
-  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+  %= form_for '/openvpnrouted' => (method => 'GET') => begin
     %= submit_button l('BACK'), class => 'action'
   % end
 

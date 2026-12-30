@@ -4,7 +4,7 @@
 Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for routed mode
 Name: smeserver-openvpn-routed
 %define version 0.1.6
-%define release 16
+%define release 17
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -19,6 +19,7 @@ BuildRequires: e-smith-devtools
 Requires: e-smith-base
 Requires: openvpn
 Requires: perl(Net::OpenVPN::Manage)
+Requires: perl(esmith::PHPKI::OpenVPN)
 
 %description
 This package contains all the needed scripts and templates
@@ -26,6 +27,17 @@ to have a full working openvpn server running in routed mode.
 
 
 %changelog
+* Wed Dec 30 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-17.sme
+- add rules management page for routed clients with ccd generation [SME: 13930]
+- add PHPKI integration: import the server certificates from phpki and
+  attach phpki certificates to rules, reusing esmith::PHPKI::OpenVPN
+  from smeserver-openvpn-bridge and esmith::PHPKI from smeserver-phpki [SME: 13929]
+- add a Current User panel to display a full .ovpn configuration
+  including the certificates [SME: 13930]
+- add tls-auth vs tls-crypt ta.key support [SME: 13886]
+- fix connected clients display (connection time and bytes counters) [SME: 10913]
+- fix disconnect link target in the clients page
+
 * Thu Dec 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-16.sme
 - fix missin db config openning [SME: 13127]
 

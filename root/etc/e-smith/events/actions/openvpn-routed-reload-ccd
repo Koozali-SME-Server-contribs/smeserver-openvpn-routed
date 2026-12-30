@@ -1,0 +1,42 @@
+#!/usr/bin/perl -w
+
+use strict;
+use esmith::ConfigDB;
+
+my $config_db = esmith::ConfigDB->open_ro();
+my $db_rules  = esmith::ConfigDB->open_ro('openvpn-routed');
+my @rules     = $db_rules->get_all_by_prop(type => 'rule');
+
+my $ovpn = $config_db->get('openvpn-routed');
+my $net  = $ovpn->prop('Network') || '192.168.29.0/255.255.255.0';
+my ($vpnaddr, $vpnmask) = split m{/}, $net;
+
+my $ccd = "/etc/openvpn/routed/ccd";
+unlink <$ccd/*>;
+
+foreach my $rule (@rules) {
+    my $name = $rule->key;
+    my $rec_rule = $db_rules->get($name);
+    my $ip         = $rec_rule->prop('ip') || '';
+    my $redirectGW = $rec_rule->prop('redirectGW') || 'disabled';
+    my $access     = $rec_rule->prop('access') || 'allowed';
+
+    my $ccd_fh;
+    unless (open($ccd_fh, ">", "$ccd/$name")) {
+        die "Error opening $ccd/$name";
+    }
+
+    if ($ip ne '') {
+        print $ccd_fh "ifconfig-push $ip $vpnmask\n";
+    }
+    else {
+        print $ccd_fh "# No fixed IP defined\n";
+    }
+    if ($access eq 'denied') {
+        print $ccd_fh "disable\n";
+    }
+    if ($redirectGW eq 'enabled') {
+        print $ccd_fh "push \"redirect-gateway def1\"\n";
+    }
+    close $ccd_fh;
+}

@@ -1,0 +1,61 @@
+<div id='ovr_rules'>
+
+  <p><%= $c->ovr_txt(l 'ovr_DESC_RULES_PAGE') %><br></p>
+
+  %= form_for '/openvpnrouted/display' => (method => 'GET') => begin
+    %= hidden_field 'trt' => 'NRM'
+    %= submit_button l('ovr_DESC_ADD_RULE_BUTTON'), class => 'action'
+  % end
+
+  <p><b><%= l 'ovr_DESC_RULES' %></b><br></p>
+
+  % if ( scalar @$rules == 0 ) {
+    <b><%= l 'ovr_NO_RULE' %></b>
+  % } else {
+  <table class="sme-border"><tbody>
+      <tr>
+        <th class='sme-border'>
+          %= l 'ovr_COMMON_NAME'
+        </th><th class='sme-border'>
+          %= l 'ovr_IP_ADDRESS'
+        </th><th class='sme-border'>
+          %= l 'COMMENT'
+        </th><th class='sme-border'>
+          %= l 'ovr_LABEL_GW_REDIRECTION'
+        </th><th class='sme-border'>
+          %= l 'ovr_ACCESS'
+        </th><th class='sme-border'>
+          %= l 'ovr_USER'
+        </th><th class='sme-border' colspan='3'>
+          %= l 'ACTION'
+        </th>
+      </tr>
+      % foreach my $rule (@$rules) {
+        % my $gw = ($rule->prop('redirectGW') || 'disabled') eq 'enabled' ? l('ENABLED') : l('DISABLED');
+        % my $access = ($rule->prop('access') || 'allowed') eq 'allowed' ? l('ovr_ALLOWED') : l('ovr_DENIED');
+        <tr>
+          %= t td => (class => 'sme-border') => $rule->key
+          %= t td => (class => 'sme-border') => ($rule->prop('ip') || l('ovr_DYNAMIC'))
+          %= t td => (class => 'sme-border') => ($rule->prop('comment') || '')
+          %= t td => (class => 'sme-border') => $gw
+          %= t td => (class => 'sme-border') => $access
+          %= t td => (class => 'sme-border') => ($rule->{user} || 'admin')
+          % my $modify =
+          % "<a href='/smanager/openvpnrouted/display?CsrfDef=TOKEN&trt=NRM&action=modify&common_name=" . $rule->key . "'>" . l('MODIFY') . "</a>";
+          <td class='sme-border'><%= $c->render_to_string(inline => $modify) %></td>
+          % my $remove =
+          % "<a href='/smanager/openvpnrouted/display?CsrfDef=TOKEN&trt=REM&common_name=" . $rule->key . "'>" . l('REMOVE') . "</a>";
+          <td class='sme-border'><%= $c->render_to_string(inline => $remove) %></td>
+            % my $show_conf =
+            % "<a href='/smanager/openvpnrouted/display?CsrfDef=TOKEN&trt=UCNF&common_name=" . $rule->key . "'>" . l('ovr_SHOW_CONFIG') . "</a>";
+            <td class='sme-border'><%= $c->render_to_string(inline => $show_conf) %></td>
+        </tr>
+      % }
+  </tbody></table>
+  % }
+
+  %= form_for '/openvpnrouted' => (method => 'GET') => begin
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
+</div>

@@ -85,9 +85,6 @@ msgstr "Le protocole utilisé par le tunnel VPN. UDP est la valeur recommandée 
 
 
 
-msgid "ovr_LABEL_NETWORK"
-msgstr "Réseau VPN"
-
 msgid "ovr_DESC_NETWORK"
 msgstr "Le réseau virtuel utilisé pour les clients VPN, sous la forme adresse/masque (par exemple 192.168.29.0/255.255.255.0).<br>Ce réseau ne doit pas chevaucher vos réseaux locaux"
 
@@ -285,3 +282,123 @@ msgstr "Le port sur lequel le serveur écoute, pour le protocole sélectionné c
 
 msgid "ovr_SUGGESTED"
 msgstr "Valeur suggérée"
+
+msgid "ovr_LABEL_TLS_MODE"
+msgstr "Mode TLS"
+
+msgid "ovr_TLS_AUTH"
+msgstr "TLS-Auth"
+
+msgid "ovr_TLS_CRYPT"
+msgstr "TLS-Crypt"
+
+msgid "ovr_DESC_TLS_MODE"
+msgstr "Sélectionnez le mode TLS pour cette connexion: tls-auth (défaut) ou tls-crypt (plus sécurisé)"
+
+msgid "ovr_DESC_RULE_BUTTON"
+msgstr "Gestion des règles de configuration"
+
+msgid "ovr_DESC_RULES_PAGE"
+msgstr "Cette page vous permet de créer des règles de configuration.<br>Selon le certificat d'un client, vous pouvez:<br>- Lui attribuer une adresse IP fixe<br>- Configurer la redirection de passerelle<br>- Refuser temporairement l'accès"
+
+msgid "ovr_DESC_RULES"
+msgstr "Règles actuelles"
+
+msgid "ovr_NO_RULE"
+msgstr "Il n'y a aucune règle"
+
+msgid "ovr_DESC_ADD_RULE_BUTTON"
+msgstr "Ajouter une règle"
+
+msgid "ovr_IP_ADDRESS"
+msgstr "Adresse IP"
+
+msgid "ovr_ACCESS"
+msgstr "Accès"
+
+msgid "ovr_ALLOWED"
+msgstr "Autorisé"
+
+msgid "ovr_DENIED"
+msgstr "Refusé"
+
+msgid "ovr_DYNAMIC"
+msgstr "Dynamique"
+
+msgid "ovr_DESC_ADD_OR_MODIFY_PAGE"
+msgstr "Créer ou modifier"
+
+msgid "ovr_DESC_COMMON_NAME"
+msgstr "Entrez un nom commun. Si un client se connecte avec un certificat ayant ce nom commun, la configuration correspondante sera appliquée."
+
+msgid "ovr_DESC_COMMENT"
+msgstr "Entrez un commentaire (Optionnel)"
+
+msgid "ovr_LABEL_RESERVED_IP"
+msgstr "Adresse IP réservée"
+
+msgid "ovr_DESC_RESERVED_IP"
+msgstr "Si vous entrez une adresse IP, elle sera toujours attribuée au client se connectant avec ce certificat. Cette adresse IP doit être dans votre réseau local (mais peut être hors de la plage VPN). Assurez-vous que cette IP n'est pas utilisée par un autre hôte sur votre réseau."
+
+msgid "ovr_DESC_ACCESS"
+msgstr "Vous pouvez bloquer temporairement un client. Cela n'offre pas une sécurité forte. Si vous voulez refuser définitivement un client, vous devriez révoquer son certificat."
+
+msgid "ovr_DESC_REMOVE_PAGE"
+msgstr "Vous allez supprimer cette règle. Êtes-vous sûr de vouloir continuer ?"
+
+msgid "ovr_INVALID_CHARS"
+msgstr "\"[_1]\" contient des caractères interdits"
+
+msgid "ovr_CN_CONFLICT"
+msgstr "Ce nom commun existe déjà"
+
+msgid "ovr_USER"
+msgstr "Utilisateur"
+
+msgid "ovr_DESC_USER"
+msgstr "Associer cette configuration VPN à un utilisateur système"
+
+msgid "ovr_PHPKI_CERT"
+msgstr "Certificat PHPKI"
+
+msgid "ovr_DESC_PHPKI_CERT"
+msgstr "Associer un certificat PHPKI existant à cette configuration VPN"
+
+msgid "ovr_NO_PHPKI_CERT"
+msgstr "Aucun certificat PHPKI"
+
+msgid "ovr_PHPKI_CREATE_NEW"
+msgstr "Créer un nouveau certificat"
+
+msgid "ovr_PHPKI_STATUS"
+msgstr "Statut PHPKI"
+
+msgid "ovr_PHPKI_AVAILABLE"
+msgstr "PHPKI est disponible"
+
+msgid "ovr_SHOW_CONFIG"
+msgstr "Voir Config"
+
+msgid "ovr_USER_PANEL_TITLE"
+msgstr "Configurations VPN utilisateur"
+
+msgid "ovr_USER_CLIENTS_LIST"
+msgstr "Vos configurations client VPN"
+
+msgid "ovr_NO_CLIENTS"
+msgstr "Aucune configuration VPN associée à cet utilisateur"
+
+msgid "ovr_PHPKI_IMPORT_DESC"
+msgstr "PHPki est configuré sur ce serveur. Vous pouvez importer (ou créer) automatiquement le certificat serveur OpenVPN et générer une clé statique."
+
+msgid "ovr_IMPORT_FROM_PHPKI"
+msgstr "Importer depuis PHPki"
+
+msgid "ovr_PHPKI_IMPORT_ERROR"
+msgstr "Une erreur est survenue lors de l'importation des certificats depuis PHPki."
+
+msgid "ovr_PHPKI_NOT_AVAILABLE"
+msgstr "PHPki n'est pas disponible ou n'est pas configuré sur ce serveur."
+
+msgid "ovr_PHPKI_CREATE_ERROR"
+msgstr "Une erreur est survenue lors de la création du certificat dans PHPki."

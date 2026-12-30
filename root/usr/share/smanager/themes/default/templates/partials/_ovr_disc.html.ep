@@ -18,7 +18,7 @@
     %= submit_button l('ovr_DISCONNECT'), name => 'disconnect', class => 'action'
   % end
 
-  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+  %= form_for '/openvpnrouted' => (method => 'GET') => begin
     %= submit_button l('BACK'), class => 'action'
   % end
 

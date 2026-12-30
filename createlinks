@@ -5,6 +5,7 @@ use esmith::Build::CreateLinks qw(:all);
 safe_symlink("restart", "root/etc/e-smith/events/openvpn-routed-update/services2adjust/openvpn-routed");
 safe_symlink("restart", "root/etc/e-smith/events/network-create/services2adjust/openvpn-routed");
 safe_symlink("restart", "root/etc/e-smith/events/network-delete/services2adjust/openvpn-routed");
+safe_symlink("/usr/share/smanager/lib/SrvMngr/I18N/po/Openvpnrouted","root/usr/share/smanager/lib/SrvMngr/I18N/po/Openvpnroutedvpn");
 
 
 
@@ -19,13 +20,12 @@ templates2events("/etc/openvpn/routed/management-pass.txt", qw(openvpn-routed-up
 templates2events("/etc/openvpn/routed/openvpn.conf", qw(openvpn-routed-update bootstrap-console-save network-create network-delete));
 templates2events("/etc/crontab", qw(openvpn-routed-update));
 
-#event_link("openvpn-routed-reload-ccd", "openvpn-routed-update", "20");
+event_link("openvpn-routed-reload-ccd", "openvpn-routed-update", "20");
 event_link("openvpn-routed-update-crl", "openvpn-routed-update", "30");
 event_link("openvpn-routed-delete-net", "openvpn-routed-update", "40");
 event_link("openvpn-bridge-jail", "openvpn-routed-update", "03");
 event_link("openvpn-bridge-jail", "bootstrap-console-save", "03");
-#event_link("openvpn-routed-reload-ccd", "openvpn-routed-reload-ccd", "20");
-#event_link("openvpn-routed-update-crl", "openvpn-routed-reload-ccd", "30");
+event_link("openvpn-routed-update-crl", "openvpn-routed-reload-ccd", "30");
 
 # our event specific for updating with yum without reboot
 $event = "smeserver-openvpn-routed-update";

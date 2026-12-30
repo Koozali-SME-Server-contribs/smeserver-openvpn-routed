@@ -1,0 +1,62 @@
+% layout 'default', title => "Sme server 2 - openvpnrouteduser";
+
+%# panel specific css (external file, CSP compliant)
+%= stylesheet '/css/openvpnrouted.css'
+
+% content_for 'module' => begin
+<div id='module' class='module openvpnrouted-panel'>
+
+    % if ( stash 'error' ) {
+    	<br><div class=sme-error>
+    	%= $c->render_to_string(inline => stash 'error')
+	</div>
+    %}
+
+    <h1><%= $title %></h1>
+
+    <p><span class=label><%= l 'ovr_USER' %>:</span> <%= $udatas->{user} %></p>
+
+    % if ($udatas->{trt} eq 'UCNF') {
+        <div id='ovr_user_conf'>
+            <p><%= $c->ovr_txt(l 'ovr_DESC_DISPLAY_CLIENT_CONF') %><br></p>
+            <p><b><%= l 'ovr_COMMON_NAME' %>:</b> <%= $udatas->{common_name} %></p>
+            %= text_area 'config_file' => (readonly => 'readonly', rows => 30, cols => 100) => begin
+<%= $udatas->{user_conf} %>
+            % end
+
+            %= form_for '/openvpnroutedvpn' => (method => 'GET') => begin
+                %= submit_button l('BACK'), class => 'action'
+            % end
+        </div>
+    % } else {
+        <div id='ovr_user_list'>
+            <p><b><%= l 'ovr_USER_CLIENTS_LIST' %></b><br></p>
+
+            % if (scalar @{$udatas->{clients}} == 0) {
+                <b><%= l 'ovr_NO_CLIENTS' %></b>
+            % } else {
+                <table class="sme-border"><tbody>
+                    <tr>
+                        <th class='sme-border'><%= l 'ovr_COMMON_NAME' %></th>
+                        <th class='sme-border'><%= l 'COMMENT' %></th>
+                        <th class='sme-border'><%= l 'ovr_IP_ADDRESS' %></th>
+                        <th class='sme-border'><%= l 'ovr_LABEL_TLS_MODE' %></th>
+                        <th class='sme-border' colspan='1'><%= l 'ACTION' %></th>
+                    </tr>
+                    % foreach my $client (@{$udatas->{clients}}) {
+                        <tr>
+                            %= t td => (class => 'sme-border') => $client->{cn}
+                            %= t td => (class => 'sme-border') => $client->{comment}
+                            %= t td => (class => 'sme-border') => ($client->{ip} || l('ovr_DYNAMIC'))
+                            %= t td => (class => 'sme-border') => $client->{tlsMode}
+                            % my $show_conf = "<a href='/smanager/openvpnroutedvpn/config?CsrfDef=TOKEN&common_name=" . $client->{cn} . "'>" . l('ovr_SHOW_CONFIG') . "</a>";
+                            <td class='sme-border'><%= $c->render_to_string(inline => $show_conf) %></td>
+                        </tr>
+                    % }
+                </tbody></table>
+            % }
+        </div>
+    % }
+
+</div>
+%end
