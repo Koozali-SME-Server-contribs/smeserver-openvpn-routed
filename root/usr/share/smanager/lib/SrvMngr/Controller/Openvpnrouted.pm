@@ -298,18 +298,20 @@ sub get_clients {
     my ($c)  = @_;
     my $vpn  = vpn_connect() or return undef;
     my $r    = $vpn->status_ref();
+    return undef unless ref($r) eq 'HASH';
     my @clients;
 
-    foreach (@{$r->{CLIENT_LIST}}) {
+    foreach (@{$r->{CLIENT_LIST} || [] }) {
         my $cn = $$_[0];
         my ($realip, $remoteport) = split(/:/, $$_[1]);
         push @clients, {
             cn       => $cn,
             realip   => "$realip ($remoteport)",
             virtip   => $$_[2],
+            virtip6  => $$_[3],
             sent     => sprintf("%.2f", $$_[4] / 1048576) . ' MB',
-            received => sprintf("%.2f", $$_[3] / 1048576) . ' MB',
-            since    => $$_[5],
+            received => sprintf("%.2f", $$_[5] / 1048576) . ' MB',
+            since    => $$_[6],
         };
     } ## end foreach (@{$r->{CLIENT_LIST...}})
     return \@clients;
