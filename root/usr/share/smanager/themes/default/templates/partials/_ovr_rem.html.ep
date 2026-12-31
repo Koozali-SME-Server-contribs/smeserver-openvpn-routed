@@ -1,0 +1,34 @@
+<div id='ovr_rem'>
+
+  <p><b><%= l 'ovr_DESC_REMOVE_PAGE' %></b><br></p>
+
+  %= form_for '/openvpnrouted/display' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'REM'
+    %= hidden_field 'common_name' => $ovr_datas->{common_name}
+
+    <p>
+      <span class=label>
+        %= l 'ovr_COMMON_NAME'
+      </span><span class=data>
+        %= $ovr_datas->{common_name}
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'COMMENT'
+      </span><span class=data>
+        %= $ovr_datas->{comment}
+      </span>
+    </p>
+
+    %= submit_button l('CANCEL'), name => 'cancel', class => 'action'
+    %= submit_button l('REMOVE'), name => 'remove', class => 'action'
+  % end
+
+  %= form_for '/openvpnrouted/display' => (method => 'GET') => begin
+    %= hidden_field 'trt' => 'RUL'
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
+</div>

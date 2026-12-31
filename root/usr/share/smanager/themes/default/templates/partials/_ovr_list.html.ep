@@ -33,6 +33,12 @@
     <br></p>
 
   <p><span class=label>
+      %= l 'ovr_LABEL_TLS_MODE'
+    </span>
+    %= $ovr_datas->{tls_mode} eq 'tls-crypt' ? l('ovr_TLS_CRYPT') : l('ovr_TLS_AUTH')
+    <br></p>
+
+  <p><span class=label>
       %= l 'ovr_LABEL_CRT_STATUS'
     </span>
     % if ($ovr_datas->{crt_ok}) {
@@ -62,6 +68,14 @@
     % }
     <br></p>
 
+  % if ($ovr_datas->{phpki_available}) {
+  <p><span class=label>
+      %= l 'ovr_PHPKI_STATUS'
+    </span>
+    <span class='ovr-ok'><%= l 'ovr_PHPKI_AVAILABLE' %></span>
+    <br></p>
+  % }
+
   % if ($ovr_datas->{br_copy}) {
   <hr class='sectionbar'/>
 
@@ -74,6 +88,11 @@
   % }
 
   <hr class='sectionbar'/>
+
+  %= form_for '/openvpnrouted' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'RUL'
+    %= submit_button l('ovr_DESC_RULE_BUTTON'), class => 'action'
+  % end
 
   %= form_for '/openvpnrouted' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'CLT'

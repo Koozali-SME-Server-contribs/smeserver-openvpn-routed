@@ -1,0 +1,20 @@
+<div id='ovr_user_conf'>
+
+  <p><%= $c->ovr_txt(l 'ovr_DESC_DISPLAY_CLIENT_CONF') %><br></p>
+
+  <p><b><%= l 'ovr_COMMON_NAME' %>:</b> <%= $ovr_datas->{common_name} %></p>
+
+  %= text_area 'config_file' => (readonly => 'readonly', rows => 30, cols => 100) => begin
+<%= $ovr_datas->{user_conf} %>
+  % end
+
+  % my $dl_ovpn = "<a href='/smanager/openvpnrouted/display?CsrfDef=TOKEN&trt=DOWN&common_name=" . $ovr_datas->{common_name} . "'>" . l('ovr_DOWNLOAD_OVPN') . "</a>";
+  % my $dl_ios  = "<a href='/smanager/openvpnrouted/display?CsrfDef=TOKEN&trt=MOB&common_name=" . $ovr_datas->{common_name} . "'>" . l('ovr_DOWNLOAD_IOS') . "</a>";
+  <p><%= $c->render_to_string(inline => $dl_ovpn) %> | <%= $c->render_to_string(inline => $dl_ios) %></p>
+
+  %= form_for '/openvpnrouted/display' => (method => 'GET') => begin
+    %= hidden_field 'trt' => 'RUL'
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
+</div>

@@ -37,6 +37,16 @@
 
     <p>
       <span class=label>
+        %= l 'ovr_LABEL_EXTERNAL_ADDRESS'
+      </span><span class=data>
+        % param 'external_address' => $ovr_datas->{external_address} unless param 'external_address';
+        %= text_field 'external_address', class => 'input';
+        <br><span class="description"><%= $c->ovr_txt(l 'ovr_DESC_EXTERNAL_ADDRESS') %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
         %= l 'ovr_LABEL_NETWORK'
       </span><span class=data>
         % param 'network' => $ovr_datas->{network} unless param 'network';
@@ -52,6 +62,16 @@
         % param 'auth_type' => $ovr_datas->{auth_type} unless param 'auth_type';
         %= select_field 'auth_type' => [ [ ( l 'ovr_CRT_ONLY' ) => 'CrtOnly' ], [ ( l 'ovr_CRT_WITH_PASS' ) => 'CrtWithPass' ] ], class => 'input';
         <br><span class="description"><%= l 'ovr_DESC_AUTH_TYPE' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_TLS_MODE'
+      </span><span class=data>
+        % param 'tls_mode' => $ovr_datas->{tls_mode} unless param 'tls_mode';
+        %= select_field 'tls_mode' => [ [ ( l 'ovr_TLS_AUTH' ) => 'tls-auth' ], [ ( l 'ovr_TLS_CRYPT' ) => 'tls-crypt' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_TLS_MODE' %></span>
       </span>
     </p>
 
@@ -138,7 +158,7 @@
     %= submit_button l('SAVE'), class => 'action'
   % end
 
-  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+  %= form_for '/openvpnrouted' => (method => 'GET') => begin
     %= submit_button l('BACK'), class => 'action'
   % end
 

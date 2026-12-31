@@ -28,9 +28,16 @@ to have a full working openvpn server running in routed mode.
 %changelog
 * Fri Dec 25 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-17.sme
 - fix time display for client connected
+- add rules management page for routed clients with ccd generation [SME: 13930]
+- add PHPKI integration [SME: 13929]
+- Current User panel with .ovpn configuration [SME: 13930]
+- add tls-auth vs tls-crypt ta.key support [SME: 13886]
+- add .ovpn download links [SME: 13930]
+- add .mobileconfig (iPhone/iOS) full client config [SME: 13930]
+- add option to force a domain/IP to put on remote for clients
 
 * Thu Dec 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-16.sme
-- fix missin db config openning [SME: 13127]
+- fix missing db config openning [SME: 13127]
 
 * Wed Dec 16 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1.6-15.sme
 - remove /service/openvpn-routed dir [SME: 13922]

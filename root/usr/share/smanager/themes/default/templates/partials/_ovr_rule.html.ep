@@ -1,0 +1,105 @@
+<div id='ovr_rule'>
+
+  <p><%= l 'ovr_DESC_ADD_OR_MODIFY_PAGE' %><br></p>
+
+  %= form_for '/openvpnrouted/display' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'NRM'
+    %= hidden_field 'form_action' => $ovr_datas->{action}
+
+    % if ($ovr_datas->{action} eq 'modify') {
+    <p>
+      <span class=label>
+        %= l 'ovr_COMMON_NAME'
+      </span><span class=data>
+        %= $ovr_datas->{common_name}
+        %= hidden_field 'common_name' => $ovr_datas->{common_name}
+      </span>
+    </p>
+    % } else {
+    <p><%= l 'ovr_DESC_COMMON_NAME' %><br></p>
+    <p>
+      <span class=label>
+        %= l 'ovr_COMMON_NAME'
+      </span><span class=data>
+        % param 'common_name' => $ovr_datas->{common_name} unless param 'common_name';
+        %= text_field 'common_name', class => 'input';
+      </span>
+    </p>
+    % }
+
+    <p>
+      <span class=label>
+        %= l 'COMMENT'
+      </span><span class=data>
+        % param 'comment' => $ovr_datas->{comment} unless param 'comment';
+        %= text_field 'comment', class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_COMMENT' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_RESERVED_IP'
+      </span><span class=data>
+        % param 'reserved_ip' => $ovr_datas->{reserved_ip} unless param 'reserved_ip';
+        %= text_field 'reserved_ip', class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_RESERVED_IP' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_LABEL_GW_REDIRECTION'
+      </span><span class=data>
+        % param 'gw_redirection' => $ovr_datas->{gw_redirect} unless param 'gw_redirection';
+        %= select_field 'gw_redirection' => [ [ ( l 'ENABLED' ) => 'enabled' ], [ ( l 'DISABLED' ) => 'disabled' ] ], class => 'input';
+        <br><span class="description"><%= $c->ovr_txt(l 'ovr_DESC_GW_REDIRECTION') %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_ACCESS'
+      </span><span class=data>
+        % param 'access' => $ovr_datas->{access} unless param 'access';
+        %= select_field 'access' => [ [ ( l 'ovr_ALLOWED' ) => 'allowed' ], [ ( l 'ovr_DENIED' ) => 'denied' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_ACCESS' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovr_USER'
+      </span><span class=data>
+        % param 'user' => $ovr_datas->{user} unless param 'user';
+        % my @user_options = map { [ $_ => $_ ] } @{$ovr_datas->{sme_users}};
+        %= select_field 'user' => \@user_options, class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_USER' %></span>
+      </span>
+    </p>
+
+    % if ($ovr_datas->{phpki_available}) {
+    <p>
+      <span class=label>
+        %= l 'ovr_PHPKI_CERT'
+      </span><span class=data>
+        % param 'phpki_cert' => $ovr_datas->{phpki_cert} unless defined param 'phpki_cert';
+        % my @phpki_options = (
+        %     [ l('ovr_NO_PHPKI_CERT')    => '' ],
+        %     [ l('ovr_PHPKI_CREATE_NEW') => '__CREATE__' ],
+        % );
+        % push @phpki_options, map { [ $_ => $_ ] } @{$ovr_datas->{phpki_users} || []};
+        %= select_field 'phpki_cert' => \@phpki_options, class => 'input';
+        <br><span class="description"><%= l 'ovr_DESC_PHPKI_CERT' %></span>
+      </span>
+    </p>
+    % }
+
+    %= submit_button l('SAVE'), class => 'action'
+  % end
+  %= form_for '/openvpnrouted/display' => (method => 'GET') => begin
+    %= hidden_field 'trt' => 'RUL'
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
+</div>

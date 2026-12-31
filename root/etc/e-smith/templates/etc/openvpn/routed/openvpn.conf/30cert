@@ -7,9 +7,15 @@ tls-server
 
 {
 
+my $tls_mode = ${'openvpn-routed'}{tlsMode} || 'tls-auth';
+
 if (-e "/etc/openvpn/routed/priv/takey.pem" &&
-    !-z "/etc/openvpn/routed/priv/takey.pem"){
-  $OUT .= "tls-auth priv/takey.pem 0\n";
+    !-z "/etc/openvpn/routed/priv/takey.pem") {
+    if ($tls_mode eq 'tls-crypt') {
+        $OUT .= "tls-crypt priv/takey.pem\n";
+    } else {
+        $OUT .= "tls-auth priv/takey.pem 0\n";
+    }
 }
 
 if (-e '/etc/openvpn/routed/pub/cacrl.pem' &&

@@ -85,9 +85,6 @@ msgstr "The protocol used by the VPN tunnel. UDP is the recommended default, use
 
 
 
-msgid "ovr_LABEL_NETWORK"
-msgstr "VPN network"
-
 msgid "ovr_DESC_NETWORK"
 msgstr "The virtual network used for VPN clients, as address/netmask (for example 192.168.29.0/255.255.255.0).<br>This network must not overlap your local networks"
 
@@ -285,3 +282,141 @@ msgstr "The port the server listens on, for the protocol selected above. The por
 
 msgid "ovr_SUGGESTED"
 msgstr "Suggested value"
+
+msgid "ovr_LABEL_TLS_MODE"
+msgstr "TLS Mode"
+
+msgid "ovr_TLS_AUTH"
+msgstr "TLS-Auth"
+
+msgid "ovr_TLS_CRYPT"
+msgstr "TLS-Crypt"
+
+msgid "ovr_DESC_TLS_MODE"
+msgstr "Select the TLS mode for this connection: tls-auth (default) or tls-crypt (more secure)"
+
+msgid "ovr_DESC_RULE_BUTTON"
+msgstr "Configuration rules management"
+
+msgid "ovr_DESC_RULES_PAGE"
+msgstr "This page lets you create configuration \"rules\". Depending on the certificate of a client, you can:<br>- Give him a fixed IP address<br>- Configure the gateway redirection<br>- Temporarily deny the access"
+
+msgid "ovr_DESC_RULES"
+msgstr "Actual rules"
+
+msgid "ovr_NO_RULE"
+msgstr "There's no rule"
+
+msgid "ovr_DESC_ADD_RULE_BUTTON"
+msgstr "Add a rule"
+
+msgid "ovr_IP_ADDRESS"
+msgstr "IP Address"
+
+msgid "ovr_ACCESS"
+msgstr "Access"
+
+msgid "ovr_ALLOWED"
+msgstr "Allowed"
+
+msgid "ovr_DENIED"
+msgstr "Denied"
+
+msgid "ovr_DYNAMIC"
+msgstr "Dynamic"
+
+msgid "ovr_DESC_ADD_OR_MODIFY_PAGE"
+msgstr "Create or modify"
+
+msgid "ovr_DESC_COMMON_NAME"
+msgstr "Enter a common name. If a client connects with a certificate which has this common name, the corresponding configuration will be applied."
+
+msgid "ovr_DESC_COMMENT"
+msgstr "Enter a comment (Optional)"
+
+msgid "ovr_LABEL_RESERVED_IP"
+msgstr "Reserved IP Address"
+
+msgid "ovr_DESC_RESERVED_IP"
+msgstr "If you enter an IP address, it will always be affected to the client connecting with this certificate. This IP address must be in your local network (but can be out of the VPN range). Be sure this IP isn't used by another host on your network."
+
+msgid "ovr_DESC_ACCESS"
+msgstr "You can temporarily block a client. This does not offer a strong security. If you want to permanently deny a client, you should revoke its certificate."
+
+msgid "ovr_DESC_REMOVE_PAGE"
+msgstr "You are going to remove this rule. Are you sure you want to continue?"
+
+msgid "ovr_INVALID_CHARS"
+msgstr "\"[_1]\" contains forbiden characters"
+
+msgid "ovr_CN_CONFLICT"
+msgstr "This common name already exists"
+
+msgid "ovr_USER"
+msgstr "User"
+
+msgid "ovr_DESC_USER"
+msgstr "Associate this VPN configuration with a system user"
+
+msgid "ovr_PHPKI_CERT"
+msgstr "PHPKI Certificate"
+
+msgid "ovr_DESC_PHPKI_CERT"
+msgstr "Associate an existing PHPKI certificate with this VPN configuration"
+
+msgid "ovr_NO_PHPKI_CERT"
+msgstr "No PHPKI certificate"
+
+msgid "ovr_PHPKI_CREATE_NEW"
+msgstr "Create a new certificate"
+
+msgid "ovr_PHPKI_STATUS"
+msgstr "PHPKI Status"
+
+msgid "ovr_PHPKI_AVAILABLE"
+msgstr "PHPKI is available"
+
+msgid "ovr_SHOW_CONFIG"
+msgstr "Show Config"
+
+msgid "ovr_USER_PANEL_TITLE"
+msgstr "User VPN Configurations"
+
+msgid "ovr_USER_CLIENTS_LIST"
+msgstr "Your VPN Client Configurations"
+
+msgid "ovr_NO_CLIENTS"
+msgstr "No VPN configurations associated with this user"
+
+msgid "ovr_PHPKI_IMPORT_DESC"
+msgstr "PHPki is configured on this server. You can automatically import (or create) the OpenVPN server certificate and generate a static key."
+
+msgid "ovr_IMPORT_FROM_PHPKI"
+msgstr "Import from PHPki"
+
+msgid "ovr_PHPKI_IMPORT_ERROR"
+msgstr "An error occurred while importing certificates from PHPki."
+
+msgid "ovr_PHPKI_NOT_AVAILABLE"
+msgstr "PHPki is not available or not configured on this server."
+
+msgid "ovr_PHPKI_CREATE_ERROR"
+msgstr "An error occurred while creating the certificate in PHPki."
+
+msgid "ovr_DOWNLOAD_OVPN"
+msgstr "Download .ovpn"
+
+msgid "ovr_DOWNLOAD_IOS"
+msgstr "Download iOS profile"
+
+msgid "ovr_RULE_NOT_FOUND"
+msgstr "Rule not found"
+
+msgid "ovr_NO_CLIENT_CERT"
+msgstr "No client certificate found in PHPKI for this rule. Attach a PHPKI certificate to the rule, or align its common name with the certificate CN or the SME user"
+
+msgid "ovr_LABEL_EXTERNAL_ADDRESS"
+msgstr "External IP or domain"
+
+msgid "ovr_DESC_EXTERNAL_ADDRESS"
+msgstr "Force the remote server address written in the client configuration files. Leave empty to use the server main domain (SystemName.DomainName). Useful when you are behind another machine or when the main domain has DNS issues during VPN usage"

@@ -39,7 +39,7 @@
           %= t td => (class => 'sme-border') => $client->{received}
           %= t td => (class => 'sme-border') => $client->{since}
           <td class='sme-border'>
-            % my $url = "/openvpnrouted/display?CsrfDef=TOKEN&trt=DSC&common_name=" . $client->{cn};
+            % my $url = "/smanager/openvpnrouted/display?CsrfDef=TOKEN&trt=DSC&common_name=" . $client->{cn};
             <a href="<%= $url %>"><%= l 'ovr_DISCONNECT' %></a>
           </td>
         </tr>
@@ -47,7 +47,7 @@
   </tbody></table>
   % }
 
-  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+  %= form_for '/openvpnrouted' => (method => 'GET') => begin
     %= submit_button l('BACK'), class => 'action'
   % end
 

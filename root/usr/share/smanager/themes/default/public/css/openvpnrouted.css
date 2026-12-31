@@ -16,6 +16,12 @@
 	font-weight: bold;
 }
 
+.ovr-phpki-box {
+	margin-bottom: 1em;
+	padding: 0.8em;
+	border: 1px solid #ccc;
+}
+
 span.data  textarea {
 width: 597px;
 height: 233px;

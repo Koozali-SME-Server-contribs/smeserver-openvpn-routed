@@ -6,7 +6,7 @@
 <%= $ovr_datas->{conf} %>
   % end
 
-  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+  %= form_for '/openvpnrouted' => (method => 'GET') => begin
     %= submit_button l('BACK'), class => 'action'
   % end
 

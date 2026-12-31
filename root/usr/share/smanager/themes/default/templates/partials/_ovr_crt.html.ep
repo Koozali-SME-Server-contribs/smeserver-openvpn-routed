@@ -5,6 +5,13 @@
   %= form_for '/openvpnrouted/display' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'CRT'
 
+    % if ($ovr_datas->{phpki_avail}) {
+    <div class='ovr-phpki-box'>
+        <p><%= l('ovr_PHPKI_IMPORT_DESC') %></p>
+        %= submit_button l('ovr_IMPORT_FROM_PHPKI'), name => 'import_phpki', value => '1', class => 'action'
+    </div>
+    % }
+
     <p>
       <span class=label>
         %= l 'ovr_LABEL_CRL_URL'
@@ -73,7 +80,7 @@
     %= submit_button l('SAVE'), class => 'action'
   % end
 
-  %= form_for 'openvpnrouted' => (method => 'GET') => begin
+  %= form_for '/openvpnrouted' => (method => 'GET') => begin
     %= submit_button l('BACK'), class => 'action'
   % end
 

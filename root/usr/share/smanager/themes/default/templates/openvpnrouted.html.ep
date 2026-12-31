@@ -22,6 +22,12 @@
 
     % if ($ovr_datas->{trt} eq 'CFG') {
 	%= include 'partials/_ovr_cfg'
+    %} elsif ($ovr_datas->{trt} eq 'RUL') {
+	%= include 'partials/_ovr_rules'
+    %} elsif ($ovr_datas->{trt} eq 'NRM') {
+	%= include 'partials/_ovr_rule'
+    %} elsif ($ovr_datas->{trt} eq 'REM') {
+	%= include 'partials/_ovr_rem'
     %} elsif ($ovr_datas->{trt} eq 'CLT') {
 	%= include 'partials/_ovr_clients'
     %} elsif ($ovr_datas->{trt} eq 'DSC') {
@@ -30,6 +36,8 @@
 	%= include 'partials/_ovr_crt'
     %} elsif ($ovr_datas->{trt} eq 'CNF') {
 	%= include 'partials/_ovr_conf'
+    %} elsif ($ovr_datas->{trt} eq 'UCNF') {
+	%= include 'partials/_ovr_disp_conf'
     %} else {
 	%= include 'partials/_ovr_list'
     %}
