@@ -353,6 +353,7 @@ sub do_action {
 #    return the requested openvpn-routed configuration property
 sub get_prop {
     my ($prop, $default) = @_;
+    $cdb = esmith::ConfigDB::UTF8->open() || die "Couldn't open config DB\n";
     return $cdb->get_prop('openvpn-routed', $prop) || $default;
 } ## end sub get_prop
 
@@ -903,6 +904,8 @@ sub build_client_conf {
 #    Returns ($phpki, $entry) or an empty list when nothing is resolvable.
 sub resolve_rule_cert_entry {
     my ($common_name) = @_;
+    $rdb = esmith::ConfigDB::UTF8->open('openvpn-routed')
+        || esmith::ConfigDB::UTF8->create('openvpn-routed');
     my $rec = $rdb->get($common_name);
     return unless $rec;
 
@@ -925,6 +928,9 @@ sub resolve_rule_cert_entry {
 #    embedding the phpki certificate and key of the rule when available
 sub get_user_client_conf {
     my ($common_name) = @_;
+    $rdb = esmith::ConfigDB::UTF8->open('openvpn-routed')
+        || esmith::ConfigDB::UTF8->create('openvpn-routed');
+
     my $rec = $rdb->get($common_name);
     return "Rule not found: $common_name\n" unless $rec;
 
